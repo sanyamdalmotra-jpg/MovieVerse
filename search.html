@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MovieVerse - Search</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#141414;
+    color:white;
+}
+
+/* Navbar */
+
+.navbar{
+    background:black;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+}
+
+.logo{
+    color:#E50914;
+    font-size:35px;
+    font-weight:bold;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+}
+
+.menu a:hover{
+    color:#E50914;
+}
+
+/* Search Section */
+
+.container{
+    padding:50px 60px;
+}
+
+.container h1{
+    margin-bottom:30px;
+}
+
+.search-box{
+    width:100%;
+    padding:18px;
+    background:#222;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    margin-bottom:40px;
+}
+
+.search-box:focus{
+    outline:none;
+    border:2px solid #E50914;
+}
+
+/* Results */
+
+.movie-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fill,minmax(220px,1fr));
+
+    gap:30px;
+}
+
+.movie-card{
+
+    background:#222;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    transition:0.3s;
+
+    cursor:pointer;
+}
+
+.movie-card:hover{
+    transform:scale(1.05);
+}
+
+.movie-card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.movie-info{
+    padding:15px;
+}
+
+.movie-info h3{
+    margin-bottom:10px;
+}
+
+.movie-info p{
+    color:#bbb;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        MovieVerse
+    </div>
+
+    <div class="menu">
+
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="watchlist.html">Watchlist</a>
+        <a href="profile.html">Profile</a>
+
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <h1>Search Movies</h1>
+
+    <input
+        type="text"
+        id="search"
+        class="search-box"
+        placeholder="Search movies...">
+
+    <div class="movie-grid" id="results">
+
+        <div class="movie-card">
+
+            <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg">
+
+            <div class="movie-info">
+
+                <h3>Interstellar</h3>
+
+                <p>Sci-Fi • 8.7</p>
+
+            </div>
+
+        </div>
+
+        <div class="movie-card">
+
+            <img src="https://image.tmdb.org/t/p/w500/xBHvZcjRiWyobQ9kxBhO6B2dtRI.jpg">
+
+            <div class="movie-info">
+
+                <h3>Blade Runner 2049</h3>
+
+                <p>Sci-Fi • 8.0</p>
+
+            </div>
+
+        </div>
+
+        <div class="movie-card">
+
+            <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg">
+
+            <div class="movie-info">
+
+                <h3>The Dark Knight</h3>
+
+                <p>Action • 9.0</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const search = document.getElementById("search");
+
+search.addEventListener("keyup", function(){
+
+    let filter = search.value.toLowerCase();
+
+    let cards = document.querySelectorAll(".movie-card");
+
+    cards.forEach(function(card){
+
+        let title =
+        card.querySelector("h3")
+        .innerText
+        .toLowerCase();
+
+        if(title.includes(filter))
+            card.style.display = "block";
+        else
+            card.style.display = "none";
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

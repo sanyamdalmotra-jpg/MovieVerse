@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>MovieVerse Sign Up</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+
+            background:
+            linear-gradient(
+                rgba(0,0,0,0.7),
+                rgba(0,0,0,0.8)
+            ),
+            url("https://wallpapercave.com/wp/wp1817974.jpg");
+
+            background-size:cover;
+            height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .signup-box{
+
+            background:rgba(0,0,0,0.85);
+
+            width:420px;
+
+            padding:40px;
+
+            border-radius:10px;
+        }
+
+        .logo{
+
+            color:#E50914;
+
+            font-size:40px;
+
+            font-weight:bold;
+
+            text-align:center;
+
+            margin-bottom:20px;
+        }
+
+        h1{
+            margin-bottom:30px;
+            color:white;
+        }
+
+        input{
+
+            width:100%;
+
+            padding:15px;
+
+            margin-bottom:20px;
+
+            border:none;
+
+            border-radius:5px;
+
+            background:#333;
+
+            color:white;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            background:#E50914;
+
+            color:white;
+
+            font-size:18px;
+
+            border-radius:5px;
+
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#b20710;
+        }
+
+        .message{
+            color:#00ff00;
+            margin-top:15px;
+        }
+
+        .error{
+            color:red;
+            margin-top:15px;
+        }
+
+        a{
+            color:white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="signup-box">
+
+    <div class="logo">
+        MovieVerse
+    </div>
+
+    <h1>Sign Up</h1>
+
+    <input
+        type="text"
+        id="name"
+        placeholder="Full Name">
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Email">
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Password">
+
+    <input
+        type="password"
+        id="confirm"
+        placeholder="Confirm Password">
+
+    <button onclick="signup()">
+        Create Account
+    </button>
+
+    <p id="message"></p>
+
+    <br>
+
+    <a href="login.html">
+        Already have an account? Login
+    </a>
+
+</div>
+
+<script>
+
+function signup(){
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm").value;
+
+    let msg = document.getElementById("message");
+
+    msg.innerHTML = "";
+    msg.className = "";
+
+    if(name === ""){
+        error("Please enter your name.");
+        return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(!emailPattern.test(email)){
+        error("Please enter a valid email address.");
+        return;
+    }
+
+    if(password.length < 6){
+        error("Password must be at least 6 characters.");
+        return;
+    }
+
+    if(password !== confirm){
+        error("Passwords do not match.");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("movieverseUsers")) || [];
+
+    let exists = users.find(user => user.email === email);
+
+    if(exists){
+        error("An account with this email already exists.");
+        return;
+    }
+
+    users.push({
+        name: name,
+        email: email,
+        password: password
+    });
+
+    localStorage.setItem("movieverseUsers", JSON.stringify(users));
+
+    msg.innerHTML = "✅ Account created successfully!";
+    msg.className = "message";
+
+    setTimeout(function(){
+        window.location.href = "login.html";
+    },1500);
+
+}
+
+function error(text){
+
+    let msg = document.getElementById("message");
+
+    msg.innerHTML = text;
+
+    msg.className = "error";
+
+}
+
+</script>
+</body>
+</html>

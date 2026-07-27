@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Watchlist</title>
+
+<style>
+
+body{
+    background:#141414;
+    color:white;
+    font-family:Arial;
+    padding:50px;
+}
+
+.movie{
+
+    background:#222;
+
+    padding:20px;
+
+    margin-top:20px;
+
+    border-radius:10px;
+
+    display:flex;
+
+    justify-content:space-between;
+}
+
+button{
+
+    background:#E50914;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 20px;
+
+    border-radius:5px;
+
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>
+    My Watchlist
+</h1>
+
+<div id="movies">
+
+</div>
+
+<script>
+
+let watchlist =
+    JSON.parse(
+        localStorage.getItem(
+            "watchlist"
+        )
+    ) || [];
+
+let container =
+    document.getElementById(
+        "movies"
+    );
+
+watchlist.forEach(function(movie,index){
+
+    container.innerHTML +=
+
+    `
+    <div class="movie">
+
+        <h2>${movie}</h2>
+
+        <button
+        onclick="removeMovie(${index})">
+
+        Remove
+
+        </button>
+
+    </div>
+    `;
+});
+
+function removeMovie(index){
+
+    watchlist.splice(
+        index,
+        1
+    );
+
+    localStorage.setItem(
+        "watchlist",
+        JSON.stringify(
+            watchlist
+        )
+    );
+
+    location.reload();
+}
+
+</script>
+
+</body>
+
+</html>
